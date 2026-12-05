@@ -1,0 +1,10 @@
+# Ficheros que crea el sistema operativo
+.DS_Store
+Thumbs.db
+
+# Secretos: nunca se suben
+.env
+.env.*
+
+# Dependencias que se instalan con npm
+node_modules/
