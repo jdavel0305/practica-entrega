@@ -8,13 +8,13 @@ entregas aquí, en **tu fork** de este repositorio.
 > **La regla del Acto 0: una entrega no está hecha cuando git dice «hecho», sino cuando VES tus
 > ficheros en la web de tu fork, en la rama `main`.**
 
-**Este repo es el punto de llegada, no el de partida.** Solo trae el `.gitignore` y este enunciado.
+**Este repo es el punto de llegada, no el de partida.** Solo trae el `.gitignore` y estas instrucciones.
 Tu página la vas construyendo en tu ordenador, en la carpeta `miseia/incidencias`, y en el último
 vídeo la copias al clon de tu fork, haces commit y push y la registras en el campus.
 
-> 📦 **Qué ya viene:** `.gitignore` (no lo borres) y este `README.md` con el enunciado.
-> 🛠️ **Qué construyes tú:** `incidencias.html`, `datos/`, `CLAUDE.md` y **tu propio `README.md`**,
-> que sustituye a este en el paso 8.
+> 📦 **Qué ya viene:** `.gitignore` (no lo borres) y este `INSTRUCCIONES.md` con el enunciado.
+> 🛠️ **Qué construyes tú:** `incidencias.html`, `datos/`, `CLAUDE.md` y **tu `README.md`**, que
+> creas en el paso 3 de la entrega.
 >
 > ✅ **Práctica de ensayo.** Su objetivo es que hagas tu primera entrega completa y veas cómo te
 > corrige el evaluador automático antes de los proyectos grandes.
@@ -108,7 +108,8 @@ Todo en la **raíz** y en la rama **`main`**:
 
 ```
 .gitignore          # el de este repo: no lo borres
-README.md           # el TUYO (sustituye a este enunciado)
+INSTRUCCIONES.md    # estas instrucciones: déjalas como están
+README.md           # el TUYO, sobre tu proyecto
 CLAUDE.md           # tus reglas para Claude Code
 incidencias.html    # la página: filtro por estado, contador y orden por prioridad
 datos/
@@ -127,12 +128,12 @@ Los pasos son los del vídeo 1.3.08. Todo lo de git se lo pides a Claude Code y 
    `datos/` y `CLAUDE.md` a la carpeta de tu clon y abre esa carpeta en VS Code.
 2. **Configura tu identidad de git** (una sola vez por ordenador) con tu nombre y tu correo reales:
    `git config --global user.name "…"` y `git config --global user.email "…"`.
-3. **Sustituye este README por el tuyo.** Pídeselo a Claude Code, revisa el diff y completa tú, a
-   mano, la sección «Cómo se hizo con IA»:
+3. **Crea tu README.** Pídeselo a Claude Code, revisa el diff y completa tú, a mano, la sección
+   «Cómo se hizo con IA»:
    ```
-   Sustituye el README.md de este proyecto (ahora es el enunciado del curso) por uno nuevo y corto:
-   qué es (una página de incidencias del buzón de soporte), cómo se abre, qué hay en cada carpeta
-   y una sección «Cómo se hizo con IA» que yo completaré. No modifiques ningún otro fichero.
+   Crea un README.md en la raíz de este proyecto, corto: qué es (una página de incidencias del
+   buzón de soporte), cómo se abre, qué hay en cada carpeta y una sección «Cómo se hizo con IA»
+   que yo completaré. No modifiques ningún otro fichero.
    Sabré que está bien si el fichero se llama exactamente README.md y tiene menos de 25 líneas.
    ```
 4. **Commit.** Pide un commit con un mensaje que diga qué cambia (por ejemplo, «Entrega de ensayo:
@@ -167,7 +168,7 @@ Los pasos son los del vídeo 1.3.08. Todo lo de git se lo pides a Claude Code y 
 ## Comprobación final (antes de pulsar «Enviar»)
 
 - [ ] En la web de **mi** fork, con el desplegable en **`main`**, veo `README.md`, `incidencias.html`, `datos/` y `CLAUDE.md`.
-- [ ] El README es **el mío**, no este enunciado, y tiene la sección «Cómo se hizo con IA».
+- [ ] Mi `README.md` habla de mi proyecto y tiene la sección «Cómo se hizo con IA».
 - [ ] `git log --oneline` muestra al menos **dos commits** (el de la plantilla y el mío), con mensajes que se entienden.
 - [ ] Ningún fichero contiene mi token ni ninguna contraseña.
 - [ ] El vídeo enseña **mi repositorio en GitLab** y la página funcionando.
