@@ -2,7 +2,7 @@
 
 Una página web sencilla, `incidencias.html`, que lista las incidencias del **buzón de soporte** de
 una operadora ficticia. Tiene un filtro por estado, un contador y las incidencias ordenadas por
-prioridad. La construyes tú **con Claude Code** a lo largo de los vídeos **1.3.01 a 1.3.08** y la
+prioridad. La construyes tú **con Claude Code** a lo largo de los **primeros vídeos de IA práctica** y la
 entregas aquí, en **tu fork** de este repositorio.
 
 > **La regla del Acto 0: una entrega no está hecha cuando git dice «hecho», sino cuando VES tus
@@ -40,11 +40,11 @@ vídeo la copias al clon de tu fork, haces commit y push y la registras en el ca
 
 | Necesitas | Para qué |
 |---|---|
-| **Una suscripción de Claude que incluya Claude Code** | trabajar con el agente sin pagar por token (1.3.01) |
-| **VS Code** | ver tus ficheros y tener la terminal a mano (1.3.02) |
-| **Claude Code, Git y Node.js** | el agente y las herramientas que usa (1.3.03) |
-| **Tu cuenta de `gitlab.codecrypto.academy`** | hacer el fork y entregar (1.3.07); no es gitlab.com |
-| **Un token de acceso de GitLab** | es tu contraseña al clonar y al hacer push por HTTPS (1.3.07) |
+| **Una suscripción de Claude que incluya Claude Code** | trabajar con el agente sin pagar por token |
+| **VS Code** | ver tus ficheros y tener la terminal a mano |
+| **Claude Code, Git y Node.js** | el agente y las herramientas que usa |
+| **Tu cuenta de `gitlab.codecrypto.academy`** | hacer el fork y entregar; no es gitlab.com |
+| **Un token de acceso de GitLab** | es tu contraseña al clonar y al hacer push por HTTPS |
 
 En Windows, todo se hace en **PowerShell** (la línea empieza por `PS`), no en CMD ni en WSL.
 
@@ -61,43 +61,43 @@ recuerde va en `CLAUDE.md`, y lo que quieras que haga bien, que te lo enseñe an
 Cada vídeo termina con un **reto**. Los siete primeros son comprobaciones: si ya lo tienes hecho,
 pasas al siguiente. El octavo es esta entrega.
 
-### 1.3.01 — Claude Code: qué es, qué cuenta necesitas y cuánto cuesta
+### Claude Code: qué es, qué cuenta necesitas y cuánto cuesta
 Comprueba en los ajustes de tu cuenta que tu plan **incluye Claude Code** y que no has cargado
 saldo en ninguna consola de API.
 
-### 1.3.02 — VS Code y la terminal sin miedo → `miseia/incidencias`
+### VS Code y la terminal sin miedo → `miseia/incidencias`
 Crea desde la terminal la carpeta `miseia/incidencias` y ábrela en VS Code.
 ✔ Con un terminal nuevo de VS Code, `pwd` termina en `miseia/incidencias` sin ningún `cd` previo.
 
-### 1.3.03 — Instalación paso a paso y primer login
+### Instalación paso a paso y primer login
 Instala Claude Code, Git y Node.js e inicia sesión **con tu suscripción**, no con una clave de API.
 ✔ En una terminal nueva responden `claude --version`, `git --version` y `node --version`, y
 `claude doctor` no muestra errores.
 
-### 1.3.04 — Tu primera sesión → `incidencias.html`
+### Tu primera sesión → `incidencias.html`
 Pide a Claude Code la página con **cinco incidencias tuyas** (inventadas) y un **filtro por
 estado**, y añade un contador **«Mostrando X de 5»** que cambie con el filtro.
 ✔ Has aceptado un aviso de permiso, has rechazado otro y has deshecho un cambio (Esc o `/rewind`).
 
-### 1.3.05 — Contexto y gasto → `datos/incidencias-grande.json`
+### Contexto y gasto → `datos/incidencias-grande.json`
 Coloca el fichero de 800 incidencias en `datos/`. Descárgalo del enlace del vídeo; no lo generes,
 porque gasta y no enseña nada.
 ✔ Has apuntado tres lecturas de `/context`: al abrir, tras leer el fichero y tras `/clear`.
 
-### 1.3.06 — CLAUDE.md, modo plan y modelo → `CLAUDE.md` y el campo prioridad
+### CLAUDE.md, modo plan y modelo → `CLAUDE.md` y el campo prioridad
 Escribe tus reglas en `CLAUDE.md`, entre ellas **«No modifiques nada dentro de la carpeta
 datos/»**. En modo plan, añade a cada incidencia el campo **prioridad** (alta, media o baja) y
 ordénalas de alta a baja.
 ✔ En una sesión nueva, el agente cumple tu regla propia sin que se la repitas, y `CLAUDE.md` tiene
 menos de 50 líneas.
 
-### 1.3.07 — El GitLab del máster → tu fork y tu clon
+### El GitLab del máster → tu fork y tu clon
 Haz **fork** de este repositorio, crea tu token de acceso de GitLab y **clona tu fork** por HTTPS
 dentro de `miseia/`.
 ✔ `git remote -v` muestra **tu usuario**, no `miseia-2027-alumnos`, y el token no está escrito en
 ningún fichero ni en ninguna conversación.
 
-### 1.3.08 — Tu primera entrega → esta práctica
+### Tu primera entrega → esta práctica
 Sigue los pasos de [Tu entrega](#tu-entrega-encargo).
 
 ---
@@ -122,7 +122,7 @@ No subas ficheros de sistema (`.DS_Store`, `Thumbs.db`), copias (`*-old`) ni nad
 
 ## Tu entrega (encargo)
 
-Los pasos son los del vídeo 1.3.08. Todo lo de git se lo pides a Claude Code y luego **lo compruebas tú**.
+Los pasos son los del último vídeo, «Tu primera entrega». Todo lo de git se lo pides a Claude Code y luego **lo compruebas tú**.
 
 1. **Copia tu proyecto al clon de tu fork.** Desde `miseia/incidencias` copia `incidencias.html`,
    `datos/` y `CLAUDE.md` a la carpeta de tu clon y abre esa carpeta en VS Code.
