@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/jdavel0305/practica-entrega/issues"
   },
-  "homepage": "https://github.com/jdavel0305/practica-entrega#readme"
+  "homepage": "https://github.com/jdavel0305/practica-entrega#readme",
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
 }
