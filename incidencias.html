@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buzón de Soporte — TeleNova</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      max-width: 860px;
+      margin: 0 auto 2rem;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-top: 0.25rem;
+    }
+
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #475569;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .filter-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+
+    .filter-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+
+    .counter {
+      font-size: 0.85rem;
+      color: #64748b;
+      white-space: nowrap;
+    }
+
+    .counter span { font-weight: 600; color: #0f172a; }
+
+    .toolbar-left { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+    .prio-select {
+      padding: 0.38rem 0.9rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.85rem;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .prio-select:hover { border-color: #94a3b8; }
+
+    .incident-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      padding: 1.1rem 1.4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+      align-items: start;
+      transition: opacity 0.2s;
+    }
+
+    .card.hidden { display: none; }
+
+    .card-top { display: flex; align-items: center; gap: 0.6rem; }
+
+    .card-id {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: 0.3rem;
+    }
+
+    .badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      align-self: start;
+    }
+
+    .badge-abierta   { background: #fef3c7; color: #92400e; }
+    .badge-en-curso  { background: #dbeafe; color: #1e40af; }
+    .badge-cerrada   { background: #dcfce7; color: #166534; }
+
+    .card-badges { display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-end; }
+
+    .empty-msg {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      padding: 2.5rem 0;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>TeleNova — Buzón de Soporte</h1>
+  <p>Incidencias registradas por el equipo de atención al cliente</p>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-left">
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="todas">Todas</button>
+      <button class="filter-btn" data-filter="abierta">Abiertas</button>
+      <button class="filter-btn" data-filter="en-curso">En curso</button>
+      <button class="filter-btn" data-filter="cerrada">Cerradas</button>
+    </div>
+    <select id="filter-prio" class="prio-select"></select>
+  </div>
+  <div class="counter">Mostrando <span id="visible-count">5</span> de 5</div>
+</div>
+
+<div class="incident-list" id="incident-list">
+
+  <div class="card" data-estado="abierta" data-prioridad="alta">
+    <div>
+      <div class="card-top">
+        <span class="card-id">#INC-0041</span>
+        <span class="card-title">Sin señal de datos móviles en zona rural</span>
+      </div>
+      <div class="card-meta">
+        Cliente: Marta Fuentes &nbsp;·&nbsp; Recibido: 09/12/2026 &nbsp;·&nbsp; Área: Red móvil
+      </div>
+    </div>
+    <div class="card-badges">
+      <span class="badge badge-abierta">Abierta</span>
+    </div>
+  </div>
+
+  <div class="card" data-estado="en-curso" data-prioridad="alta">
+    <div>
+      <div class="card-top">
+        <span class="card-id">#INC-0038</span>
+        <span class="card-title">Corte de fibra óptica en Urbanización Los Pinos</span>
+      </div>
+      <div class="card-meta">
+        Cliente: Comunidad de Propietarios &nbsp;·&nbsp; Recibido: 07/12/2026 &nbsp;·&nbsp; Área: Fibra
+      </div>
+    </div>
+    <div class="card-badges">
+      <span class="badge badge-en-curso">En curso</span>
+    </div>
+  </div>
+
+  <div class="card" data-estado="cerrada" data-prioridad="media">
+    <div>
+      <div class="card-top">
+        <span class="card-id">#INC-0035</span>
+        <span class="card-title">Cargo duplicado en factura de noviembre</span>
+      </div>
+      <div class="card-meta">
+        Cliente: Rodrigo Almeida &nbsp;·&nbsp; Recibido: 02/12/2026 &nbsp;·&nbsp; Área: Facturación
+      </div>
+    </div>
+    <div class="card-badges">
+      <span class="badge badge-cerrada">Cerrada</span>
+    </div>
+  </div>
+
+  <div class="card" data-estado="en-curso" data-prioridad="media">
+    <div>
+      <div class="card-top">
+        <span class="card-id">#INC-0033</span>
+        <span class="card-title">Router reiniciándose de forma intermitente</span>
+      </div>
+      <div class="card-meta">
+        Cliente: Elena Vidal &nbsp;·&nbsp; Recibido: 28/11/2026 &nbsp;·&nbsp; Área: Equipos
+      </div>
+    </div>
+    <div class="card-badges">
+      <span class="badge badge-en-curso">En curso</span>
+    </div>
+  </div>
+
+  <div class="card" data-estado="cerrada" data-prioridad="baja">
+    <div>
+      <div class="card-top">
+        <span class="card-id">#INC-0029</span>
+        <span class="card-title">Número portado no recibe llamadas entrantes</span>
+      </div>
+      <div class="card-meta">
+        Cliente: Gustavo Herrera &nbsp;·&nbsp; Recibido: 21/11/2026 &nbsp;·&nbsp; Área: Portabilidad
+      </div>
+    </div>
+    <div class="card-badges">
+      <span class="badge badge-cerrada">Cerrada</span>
+    </div>
+  </div>
+
+</div>
+
+<p class="empty-msg" id="empty-msg">No hay incidencias con ese estado.</p>
+
+<script>
+  const PRIORIDADES = {
+    alta:  { orden: 0, label: 'Alta',  bg: '#fee2e2', color: '#991b1b' },
+    media: { orden: 1, label: 'Media', bg: '#fef9c3', color: '#854d0e' },
+    baja:  { orden: 2, label: 'Baja',  bg: '#f1f5f9', color: '#475569' },
+  };
+
+  // Populate priority select from PRIORIDADES
+  const prioSelect = document.getElementById('filter-prio');
+  [{ value: '', label: 'Todas las prioridades' },
+   ...Object.entries(PRIORIDADES).map(([k, p]) => ({ value: k, label: p.label }))
+  ].forEach(({ value, label }) => {
+    const opt = document.createElement('option');
+    opt.value = value;
+    opt.textContent = label;
+    prioSelect.appendChild(opt);
+  });
+
+  const list = document.getElementById('incident-list');
+  [...list.querySelectorAll('.card')]
+    .sort((a, b) => PRIORIDADES[a.dataset.prioridad].orden - PRIORIDADES[b.dataset.prioridad].orden)
+    .forEach(card => {
+      const p = PRIORIDADES[card.dataset.prioridad];
+      const span = document.createElement('span');
+      span.className = 'badge';
+      span.style.background = p.bg;
+      span.style.color = p.color;
+      span.textContent = p.label;
+      card.querySelector('.card-badges').appendChild(span);
+      list.appendChild(card);
+    });
+
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card');
+  const visibleCount = document.getElementById('visible-count');
+  const emptyMsg = document.getElementById('empty-msg');
+
+  function applyFilter() {
+    const estado = document.querySelector('.filter-btn.active').dataset.filter;
+    const prio   = prioSelect.value;
+    let count = 0;
+    cards.forEach(card => {
+      const matchEstado = estado === 'todas' || card.dataset.estado    === estado;
+      const matchPrio   = prio   === ''      || card.dataset.prioridad === prio;
+      const match = matchEstado && matchPrio;
+      card.classList.toggle('hidden', !match);
+      if (match) count++;
+    });
+    visibleCount.textContent = count;
+    emptyMsg.style.display = count === 0 ? 'block' : 'none';
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilter();
+    });
+  });
+
+  prioSelect.addEventListener('change', applyFilter);
+</script>
+
+</body>
+</html>
