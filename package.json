@@ -1,0 +1,21 @@
+{
+  "name": "practica-entrega-nuevo",
+  "version": "1.0.0",
+  "description": "Aplicación web sencilla que muestra y filtra incidencias del buzón de soporte de una operadora ficticia.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jdavel0305/practica-entrega.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jdavel0305/practica-entrega/issues"
+  },
+  "homepage": "https://github.com/jdavel0305/practica-entrega#readme"
+}
