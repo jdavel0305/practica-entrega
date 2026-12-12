@@ -4,7 +4,8 @@
   "description": "Aplicación web sencilla que muestra y filtra incidencias del buzón de soporte de una operadora ficticia.",
   "main": "index.js",
   "scripts": {
-    "test": "node --test \"tests/**/*.test.mjs\""
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "validar": "node scripts/validar.mjs"
   },
   "repository": {
     "type": "git",
